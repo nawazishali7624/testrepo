@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import rawSite from '../data/site.json';
+import type { SiteContent } from '../types/content';
+
+const site = rawSite as SiteContent;
+const bookingHref = `mailto:${site.email}?subject=${encodeURIComponent(site.booking.subject)}`;
+---
+
+<BaseLayout
+  title={`Dog grooming services — ${site.name}`}
+  description="Full grooms, bath and brush appointments, puppy introductions, and hand stripping in North London."
+>
+  <section class="page-intro">
+    <p class="eyebrow">The treatment menu</p>
+    <h1>Everything needed.<br />Nothing rushed.</h1>
+    <p>Every visit begins with a coat and comfort check. We agree the plan and price with you before your dog heads into the salon.</p>
+  </section>
+
+  <section class="service-menu" aria-label="Grooming services">
+    {site.services.map((service) => (
+      <article>
+        <span>{service.number}</span>
+        <div>
+          <h2>{service.name}</h2>
+          <p>{service.description}</p>
+        </div>
+        <strong>{service.price}</strong>
+      </article>
+    ))}
+  </section>
+
+  <section class="service-note">
+    <div>
+      <p class="eyebrow">What changes the quote?</p>
+      <h2>Coat first. Clock second.</h2>
+    </div>
+    <p>Breed prices are a clear starting point. An overgrown, compacted, extra-large, or anxious dog can need more time. We explain any change before work starts—never at collection.</p>
+  </section>
+
+  <section class="booking-band">
+    <div>
+      <p class="eyebrow">Found the right groom?</p>
+      <h2>Let’s find a good time.</h2>
+    </div>
+    <div class="booking-band-actions">
+      <a class="button button-cream" href={bookingHref}>{site.booking.label}</a>
+      <a href="/#breed-picker">Check breed pricing</a>
+    </div>
+  </section>
+</BaseLayout>

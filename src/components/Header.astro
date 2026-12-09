@@ -1,0 +1,26 @@
+---
+import rawSite from '../data/site.json';
+import type { SiteContent } from '../types/content';
+
+const site = rawSite as SiteContent;
+const currentPath = Astro.url.pathname;
+const bookingHref = `mailto:${site.email}?subject=${encodeURIComponent(site.booking.subject)}`;
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${site.name} home`}>
+    <span class="brand-mark" aria-hidden="true">GR</span>
+    <span>{site.name}</span>
+  </a>
+  <nav aria-label="Main navigation">
+    {site.navigation.map((item) => (
+      <a
+        href={item.href}
+        aria-current={item.href !== '/#breed-picker' && currentPath === item.href ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <a class="button button-small" href={bookingHref}>{site.booking.label}</a>
+</header>
